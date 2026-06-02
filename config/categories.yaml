@@ -1,0 +1,62 @@
+# config/categories.yaml
+# Canonical incident category definitions for the NCIP platform.
+# This file is the single source of truth for category_code values.
+# To add a new category:
+#   1. Add an entry here
+#   2. INSERT into ncip.incident_categories (see schema.sql)
+#   3. Re-run the ingestion pipeline — no code changes required.
+
+categories:
+  - code: BOKO_HARAM
+    name: "Boko Haram"
+    group: TERRORISM
+    severity_weight: 1.000
+    description: "Attacks, bombings, and operations attributed to Boko Haram (JAS faction)"
+
+  - code: ISWAP
+    name: "ISWAP"
+    group: TERRORISM
+    severity_weight: 1.000
+    description: "Attacks attributed to Islamic State West Africa Province"
+
+  - code: KIDNAPPING
+    name: "Kidnapping"
+    group: KIDNAPPING
+    severity_weight: 0.800
+    description: "Abduction of individuals or small groups for ransom or coercion"
+
+  - code: SCHOOL_ABDUCTION
+    name: "School Abduction"
+    group: KIDNAPPING
+    severity_weight: 0.900
+    description: "Mass abduction of students from educational institutions"
+
+  - code: BANDITRY
+    name: "Banditry"
+    group: BANDITRY
+    severity_weight: 0.700
+    description: "Armed robbery, cattle rustling, and rural bandit attacks"
+
+  - code: HIGHWAY_ATTACK
+    name: "Highway Attack"
+    group: BANDITRY
+    severity_weight: 0.650
+    description: "Ambushes and attacks on road users and convoys"
+
+  - code: CIVILIAN_ATTACK
+    name: "Civilian Attack"
+    group: ARMED_CLASH
+    severity_weight: 0.750
+    description: "Direct attacks targeting civilian populations"
+
+  - code: ARMED_CLASH
+    name: "Armed Clash"
+    group: ARMED_CLASH
+    severity_weight: 0.600
+    description: "Clashes between armed groups, or between armed groups and security forces"
+
+  - code: INFRASTRUCTURE
+    name: "Infrastructure Attack"
+    group: INFRASTRUCTURE
+    severity_weight: 0.700
+    description: "Attacks on pipelines, power lines, bridges, schools, and public facilities"

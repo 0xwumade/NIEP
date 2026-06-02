@@ -1,0 +1,55 @@
+# =============================================================================
+# NCIP — Production overrides
+# Merged on top of docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Changes from dev:
+#   - No port 5432 exposed on host (DB only on internal network)
+#   - App image pulled from registry (not built locally)
+#   - Resource limits enforced
+#   - Log rotation configured
+#   - Restart policy: always
+# =============================================================================
+
+version: "3.9"
+
+services:
+
+  db:
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          memory: 512M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  app:
+    image: ${REGISTRY:-ghcr.io}/ncip-app:${IMAGE_TAG:-latest}
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          memory: 256M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  nginx:
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"

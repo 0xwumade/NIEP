@@ -1,0 +1,32 @@
+# =============================================================================
+# NCIP — Ingestion Worker Container
+# Runs one-off or scheduled ingestion pipeline jobs.
+# Not a long-running server — exits after the job completes.
+# =============================================================================
+
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential libpq-dev libgdal-dev gdal-bin \
+        libgeos-dev libproj-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN groupadd -r ncip && useradd -r -g ncip -d /app -s /sbin/nologin ncip
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --upgrade pip \
+ && pip install --no-cache-dir -r requirements.txt
+
+COPY --chown=ncip:ncip . .
+
+RUN mkdir -p logs/ingestion data/raw data/processed \
+    && chown -R ncip:ncip logs data
+
+USER ncip
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+# Default: run ingestion help. Override CMD in docker-compose or k8s job.
+CMD ["python", "scripts/run_ingestion.py", "--help"]

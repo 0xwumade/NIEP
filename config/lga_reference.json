@@ -1,0 +1,87 @@
+{
+  "_note": "Canonical LGA names per state. Used by state_lga normaliser. This is a representative subset covering the highest-incident states. Extend with the full 774-LGA list from GADM/OCHA HDX.",
+  "Borno": [
+    "Abadam","Askira/Uba","Bama","Bayo","Biu","Chibok","Damboa","Dikwa",
+    "Gubio","Guzamala","Gwoza","Hawul","Jere","Kaga","Kala/Balge","Konduga",
+    "Kukawa","Kwaya Kusar","Mafa","Magumeri","Maiduguri","Marte","Mobbar",
+    "Monguno","Ngala","Nganzai","Shani"
+  ],
+  "Yobe": [
+    "Bade","Bursari","Damaturu","Fika","Fune","Geidam","Gujba","Gulani",
+    "Jakusko","Karasuwa","Machina","Nangere","Nguru","Potiskum","Tarmua",
+    "Tarmuwa","Yunusari","Yusufari"
+  ],
+  "Adamawa": [
+    "Demsa","Fufure","Ganye","Gayuk","Gombi","Grie","Hong","Jada",
+    "Lamurde","Madagali","Maiha","Mayo-Belwa","Michika","Mubi North",
+    "Mubi South","Numan","Shelleng","Song","Toungo","Yola North","Yola South"
+  ],
+  "Zamfara": [
+    "Anka","Bakura","Birnin Magaji/Kiyaw","Bukkuyum","Bungudu","Gummi",
+    "Gusau","Kaura Namoda","Maradun","Maru","Shinkafi","Talata Mafara",
+    "Tsafe","Zurmi"
+  ],
+  "Katsina": [
+    "Bakori","Batagarawa","Batsari","Baure","Bindawa","Charanchi","Dan Musa",
+    "Dandume","Danja","Daura","Dutsi","Dutsin-Ma","Faskari","Funtua",
+    "Ingawa","Jibia","Kafur","Kaita","Kankara","Kankia","Katsina",
+    "Kurfi","Kusada","Mai'Adua","Malumfashi","Mani","Mashi","Matazu",
+    "Musawa","Rimi","Sabuwa","Safana","Sandamu","Zango"
+  ],
+  "Kaduna": [
+    "Birnin Gwari","Chikun","Giwa","Igabi","Ikara","Jaba","Jema'a",
+    "Kachia","Kaduna North","Kaduna South","Kagarko","Kajuru","Kaura",
+    "Kauru","Kubau","Kudan","Lere","Makarfi","Sabon Gari","Sanga",
+    "Soba","Zangon Kataf","Zaria"
+  ],
+  "Sokoto": [
+    "Binji","Bodinga","Dange Shuni","Gada","Goronyo","Gudu","Gwadabawa",
+    "Illela","Isa","Kebbe","Kware","Rabah","Sabon Birni","Shagari",
+    "Silame","Sokoto North","Sokoto South","Tambuwal","Tangaza","Tureta",
+    "Wamako","Wurno","Yabo"
+  ],
+  "Kebbi": [
+    "Aleiro","Arewa Dandi","Argungu","Augie","Bagudo","Birnin Kebbi",
+    "Bunza","Dandi","Fakai","Gwandu","Jega","Kalgo","Koko/Besse",
+    "Maiyama","Ngaski","Sakaba","Shanga","Suru","Wasagu/Danko",
+    "Yauri","Zuru"
+  ],
+  "Niger": [
+    "Agaie","Agwara","Bida","Borgu","Bosso","Chanchaga","Edati","Gbako",
+    "Gurara","Katcha","Kontagora","Lapai","Lavun","Magama","Mariga",
+    "Mashegu","Mokwa","Moya","Paikoro","Rafi","Rijau","Shiroro",
+    "Suleja","Tafa","Wushishi"
+  ],
+  "Plateau": [
+    "Barkin Ladi","Bassa","Bokkos","Jos East","Jos North","Jos South",
+    "Kanam","Kanke","Langtang North","Langtang South","Mangu","Mikang",
+    "Pankshin","Qua'an Pan","Riyom","Shendam","Wase"
+  ],
+  "FCT": [
+    "Abaji","Abuja Municipal","Bwari","Gwagwalada","Kuje","Kwali"
+  ],
+  "Rivers": [
+    "Abua/Odual","Ahoada East","Ahoada West","Akuku-Toru","Andoni",
+    "Asari-Toru","Bonny","Degema","Eleme","Emohua","Etche","Gokana",
+    "Ikwerre","Khana","Obio/Akpor","Ogba/Egbema/Ndoni","Ogu/Bolo",
+    "Okrika","Omuma","Opobo/Nkoro","Oyigbo","Port Harcourt","Tai"
+  ],
+  "Benue": [
+    "Ado","Agatu","Apa","Buruku","Gboko","Guma","Gwer East","Gwer West",
+    "Katsina-Ala","Konshisha","Kwande","Logo","Makurdi","Obi","Ogbadibo",
+    "Ohimini","Oju","Okpokwu","Otukpo","Tarka","Ukum","Ushongo","Vandeikya"
+  ],
+  "Taraba": [
+    "Ardo Kola","Bali","Donga","Gashaka","Gassol","Ibi","Jalingo",
+    "Karim Lamido","Kumi","Lau","Sardauna","Takum","Ussa","Wukari","Yorro","Zing"
+  ],
+  "Gombe": [
+    "Akko","Balanga","Billiri","Dukku","Funakaye","Gombe","Kaltungo",
+    "Kwami","Nafada","Shongom","Yamaltu/Deba"
+  ],
+  "Bauchi": [
+    "Alkaleri","Bauchi","Bogoro","Damban","Darazo","Dass","Gamawa",
+    "Ganjuwa","Giade","Itas/Gadau","Jama'are","Katagum","Kirfi","Misau",
+    "Ningi","Shira","Tafawa Balewa","Toro","Warji","Zaki"
+  ]
+}

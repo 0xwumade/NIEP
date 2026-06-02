@@ -1,0 +1,37 @@
+# =============================================================================
+# NCIP — Python dependencies (pinned versions)
+# Install: pip install -r requirements.txt
+# =============================================================================
+
+# ── Web / Dashboard ───────────────────────────────────────────────────────────
+streamlit>=1.35.0
+streamlit-folium==0.20.0
+
+# ── Data processing ───────────────────────────────────────────────────────────
+pandas==2.2.2
+numpy==1.26.4
+openpyxl==3.1.2          # Excel (.xlsx) support for ingestion pipeline
+
+# ── Geospatial ────────────────────────────────────────────────────────────────
+geopandas==0.14.4
+shapely==2.0.4
+pyproj==3.6.1
+fiona==1.9.6
+folium==0.20.0
+branca==0.7.2             # Folium colour scales
+
+# ── Database ──────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.36
+psycopg2-binary>=2.9.10    # PostgreSQL adapter (binary — no libpq build needed)
+
+# ── Visualisation ─────────────────────────────────────────────────────────────
+plotly==5.22.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1      # Load .env files
+pyyaml==6.0.1             # config/categories.yaml
+pyarrow==16.1.0           # Parquet export support
+
+# ── HTTP (for future API / data fetch extensions) ─────────────────────────────
+requests==2.32.3
+feedparser==6.0.11

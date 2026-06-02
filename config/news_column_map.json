@@ -1,0 +1,43 @@
+{
+  "_comment": "Per-source column remapping for NewsCSVExtractor. Key = file stem (lowercase). Value = {source_col: ncip_col}.",
+
+  "default": {},
+
+  "premium_times_incidents": {
+    "Date":         "date",
+    "State":        "state",
+    "LGA":          "lga",
+    "Location":     "location",
+    "Lat":          "latitude",
+    "Lon":          "longitude",
+    "Event Type":   "category",
+    "Details":      "description",
+    "Dead":         "fatalities",
+    "Wounded":      "injured",
+    "Abducted":     "abducted",
+    "Source URL":   "source_url"
+  },
+
+  "punch_ng_incidents": {
+    "report_date":  "date",
+    "state_name":   "state",
+    "lga_name":     "lga",
+    "place":        "location",
+    "event_type":   "category",
+    "summary":      "description",
+    "killed":       "fatalities",
+    "injured_count":"injured",
+    "kidnapped":    "abducted"
+  },
+
+  "cfr_nigeria_security": {
+    "Date":         "date",
+    "State":        "state",
+    "LGA / City":   "lga",
+    "Incident Type":"category",
+    "Description":  "description",
+    "Fatalities":   "fatalities",
+    "Abducted":     "abducted",
+    "Source":       "source_url"
+  }
+}

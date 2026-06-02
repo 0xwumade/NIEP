@@ -1,0 +1,183 @@
+# =============================================================================
+# NCIP — Docker Compose (development + single-node production)
+#
+# Services:
+#   db        — PostgreSQL 15 + PostGIS 3.4
+#   app       — Streamlit dashboard (port 8501)
+#   nginx     — Reverse proxy with HTTPS termination (port 443/80)
+#   pgadmin   — Database admin UI (optional, port 5050)
+#
+# Usage:
+#   Development:  docker compose up
+#   Production:   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# =============================================================================
+
+version: "3.9"
+
+# ── Named volumes ─────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+  app_logs:
+    driver: local
+  app_data:
+    driver: local
+
+# ── Networks ──────────────────────────────────────────────────────────────────
+networks:
+  ncip_internal:
+    driver: bridge
+    internal: true          # DB not reachable from host directly
+  ncip_public:
+    driver: bridge
+
+# ── Services ──────────────────────────────────────────────────────────────────
+services:
+
+  # ── PostgreSQL + PostGIS ──────────────────────────────────────────────────
+  db:
+    image: postgis/postgis:15-3.4-alpine
+    container_name: ncip_postgres
+    restart: unless-stopped
+    networks:
+      - ncip_internal
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/01_init_db.sql:ro
+      - ./src/storage/schema.sql:/docker-entrypoint-initdb.d/02_schema.sql:ro
+    environment:
+      POSTGRES_DB:       ${NCIP_DB_NAME:-ncip_db}
+      POSTGRES_USER:     ${POSTGRES_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Role passwords injected at init time via env
+      NCIP_DB_PASSWORD_INGEST:    ${NCIP_DB_PASSWORD_INGEST}
+      NCIP_DB_PASSWORD_READER:    ${NCIP_DB_PASSWORD_READER}
+      NCIP_DB_PASSWORD_ANALYTICS: ${NCIP_DB_PASSWORD_ANALYTICS}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_SUPERUSER:-postgres} -d ${NCIP_DB_NAME:-ncip_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    # Tuning for a 2 GB RAM instance (Lightsail / Railway starter)
+    command: >
+      postgres
+        -c shared_buffers=256MB
+        -c effective_cache_size=768MB
+        -c work_mem=16MB
+        -c maintenance_work_mem=64MB
+        -c max_connections=50
+        -c wal_buffers=16MB
+        -c checkpoint_completion_target=0.9
+        -c random_page_cost=1.1
+        -c log_min_duration_statement=1000
+        -c log_connections=on
+
+  # ── Streamlit application ─────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: ncip-app:latest
+    container_name: ncip_app
+    restart: unless-stopped
+    networks:
+      - ncip_internal
+      - ncip_public
+    volumes:
+      - app_logs:/app/logs
+      - app_data:/app/data
+    environment:
+      # DB connection — uses internal network hostname
+      NCIP_DB_HOST:               db
+      NCIP_DB_PORT:               5432
+      NCIP_DB_NAME:               ${NCIP_DB_NAME:-ncip_db}
+      NCIP_DB_USER_INGEST:        ${NCIP_DB_USER_INGEST:-ncip_ingest}
+      NCIP_DB_PASSWORD_INGEST:    ${NCIP_DB_PASSWORD_INGEST}
+      NCIP_DB_USER_READER:        ${NCIP_DB_USER_READER:-ncip_reader}
+      NCIP_DB_PASSWORD_READER:    ${NCIP_DB_PASSWORD_READER}
+      NCIP_DB_USER_ANALYTICS:     ${NCIP_DB_USER_ANALYTICS:-ncip_analytics}
+      NCIP_DB_PASSWORD_ANALYTICS: ${NCIP_DB_PASSWORD_ANALYTICS}
+      NCIP_DB_POOL_SIZE:          ${NCIP_DB_POOL_SIZE:-5}
+      NCIP_DB_SCHEMA:             ncip,public
+      NCIP_LOG_DIR:               /app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8501"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ── Nginx reverse proxy ───────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: ncip_nginx
+    restart: unless-stopped
+    networks:
+      - ncip_public
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./deploy/ssl:/etc/nginx/ssl:ro          # TLS certs (Let's Encrypt or self-signed)
+      - app_logs:/var/log/nginx
+    depends_on:
+      app:
+        condition: service_healthy
+
+  # ── pgAdmin (optional — disable in production) ────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ncip_pgadmin
+    restart: unless-stopped
+    profiles:
+      - admin                   # only starts with: docker compose --profile admin up
+    networks:
+      - ncip_internal
+      - ncip_public
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    ${PGADMIN_EMAIL:-admin@ncip.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+  # ── Ingestion worker (one-off job) ────────────────────────────────────────
+  ingestion:
+    build:
+      context: .
+      dockerfile: Dockerfile.ingestion
+    image: ncip-ingestion:latest
+    container_name: ncip_ingestion
+    profiles:
+      - ingest                  # only starts with: docker compose --profile ingest up
+    networks:
+      - ncip_internal
+    volumes:
+      - app_data:/app/data
+      - app_logs:/app/logs
+    environment:
+      NCIP_DB_HOST:            db
+      NCIP_DB_PORT:            5432
+      NCIP_DB_NAME:            ${NCIP_DB_NAME:-ncip_db}
+      NCIP_DB_USER_INGEST:     ${NCIP_DB_USER_INGEST:-ncip_ingest}
+      NCIP_DB_PASSWORD_INGEST: ${NCIP_DB_PASSWORD_INGEST}
+      NCIP_DB_SCHEMA:          ncip,public
+      NCIP_LOG_DIR:            /app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    # Override CMD when running: docker compose --profile ingest run ingestion \
+    #   python scripts/run_ingestion.py --file /app/data/raw/acled.csv --source acled
